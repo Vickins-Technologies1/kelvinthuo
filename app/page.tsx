@@ -10,6 +10,7 @@ const navItems = [
   ['about', 'About'],
   ['work', 'Work'],
   ['expertise', 'Expertise'],
+  ['experience', 'Experience'],
   ['contact', 'Contact'],
 ] as const;
 
@@ -49,69 +50,111 @@ type Project = {
   tags: string[];
 };
 
-const projects: Project[] = [
+const featuredProjects: Project[] = [
   {
     number: '01',
     name: 'Dira OS',
     category: 'BUSINESS OPERATING SYSTEM',
-    description: 'Offline-first software for business operations.',
+    description: 'An offline-first system for point of sale, inventory, finance, reporting, teams and branch operations.',
     link: 'https://dira-os.vickinstechnologies.com/',
     logo: '/images/projects/dira-os-logo.png',
     logoAlt: 'Dira OS logo',
     type: 'dira',
-    tags: ['OFFLINE-FIRST', 'BUSINESS SYSTEMS'],
+    tags: ['OFFLINE-FIRST', 'BUSINESS SOFTWARE', 'OPERATIONS'],
   },
   {
     number: '02',
     name: 'VornShield',
     category: 'PROXY INFRASTRUCTURE PLATFORM',
-    description: 'A proxy management platform from Vickins Technologies.',
+    description: 'A proxy management platform in the Vickins Technologies product portfolio.',
     link: 'https://vornshield.vickinstechnologies.com/',
     logo: '/images/projects/vornshield-logo.png',
     logoAlt: 'VornShield logo',
     type: 'vornshield',
-    tags: ['INFRASTRUCTURE', 'PROXY PLATFORM'],
+    tags: ['INFRASTRUCTURE', 'PROXY', 'PRODUCT'],
   },
   {
     number: '03',
     name: 'My Accurate Rent',
     category: 'PROPERTY MANAGEMENT PLATFORM',
-    description: 'Property and rental operations, brought together.',
+    description: 'A rental platform for tenant records, rent tracking, billing, payment workflows and property administration.',
     link: 'https://myaccuraterent.com/',
     logo: '/images/projects/my-accurate-rent-logo.png',
     logoAlt: 'My Accurate Rent official logo',
     type: 'my-accurate-rent',
-    tags: ['PROPERTY MANAGEMENT', 'SAAS'],
+    tags: ['SAAS', 'PROPERTY MANAGEMENT', 'RENTAL OPERATIONS'],
   },
   {
     number: '04',
     name: 'Vickins Technologies',
     category: 'TECHNOLOGY & IT SOLUTIONS',
-    description: 'Software, digital platforms and practical technology for businesses.',
+    description: 'The company behind business software products, digital platforms and practical technology solutions.',
     link: 'https://www.vickinstechnologies.com/',
     logo: '/images/vickins-logo.png',
     logoAlt: 'Vickins Technologies logo',
     type: 'vickins',
-    tags: ['SOFTWARE', 'IT SYSTEMS'],
+    tags: ['SOFTWARE', 'IT', 'DIGITAL SOLUTIONS'],
   },
 ];
 
-const otherProjects = [
-  ['ChamaPulse', 'https://chamapulse.vickinstechnologies.com/'],
-  ['Sorana Property Managers', 'https://www.soranapropertymanagers.com/'],
-  ['Baggit', 'https://baggit-psi.vercel.app/'],
-  ['Wanjahi Group', 'https://wanjahi-group-six.vercel.app/'],
-  ['Macdee Entertainment', 'https://macdeeentertainment.vercel.app/'],
-] as const;
+const otherProjects: Project[] = [
+  {
+    number: '05', name: 'ChamaPulse', category: 'COMMUNITY PLATFORM',
+    description: 'A community platform in the Vickins Technologies product portfolio.',
+    link: 'https://chamapulse.vickinstechnologies.com/', logo: '/images/projects/chamapulse.png',
+    logoAlt: 'ChamaPulse community icon', type: 'chamapulse', tags: ['COMMUNITY', 'DIGITAL PLATFORM'],
+  },
+  {
+    number: '06', name: 'Sorana Property Managers', category: 'PROPERTY MANAGEMENT · FULL-STACK',
+    description: 'Property management for tenants, M-Pesa payments, invoicing, SMS, listings and administration.',
+    link: 'https://www.soranapropertymanagers.com/', logo: '/images/projects/sorana.png',
+    logoAlt: 'Sorana Property Managers logo', type: 'sorana', tags: ['PROPERTY', 'PAYMENTS'],
+  },
+  {
+    number: '07', name: 'Baggit', category: 'E-COMMERCE',
+    description: 'An online shopping experience for fashion and tech essentials.',
+    link: 'https://baggit-psi.vercel.app/', logo: '/images/projects/baggit.png',
+    logoAlt: 'Baggit logo', type: 'baggit', tags: ['E-COMMERCE', 'WEB'],
+  },
+  {
+    number: '08', name: 'Wanjahi Group', category: 'CORPORATE WEBSITE',
+    description: 'A company site for motors, property services, business solutions and company information.',
+    link: 'https://wanjahi-group-six.vercel.app/', logo: '/images/projects/wanjahi.png',
+    logoAlt: 'Wanjahi Group logo', type: 'wanjahi', tags: ['CORPORATE', 'WEB'],
+  },
+  {
+    number: '09', name: 'Macdee Entertainment', category: 'ENTERPRISE WEB APP',
+    description: 'An entertainment platform with backend services, user management and custom interface components.',
+    link: 'https://macdeeentertainment.vercel.app/', logo: '/images/projects/macdee.png',
+    logoAlt: 'Macdee Entertainment logo', type: 'macdee', tags: ['WEB APP', 'BACKEND'],
+  },
+  {
+    number: '10', name: 'Vickins Technologies Portfolio', category: 'WEB · BRAND IDENTITY',
+    description: 'A digital portfolio bringing Vickins Technologies platforms, services and brand system together.',
+    link: 'https://www.vickinstechnologies.com/', logo: '/images/projects/vickins-portfolio.png',
+    logoAlt: 'Vickins Technologies portfolio logo', type: 'portfolio', tags: ['WEB', 'BRAND'],
+  },
+];
 
 const expertise = [
   ['Software Engineering', 'Web · Mobile · Backend'],
-  ['Product Development', 'SaaS · Business Systems'],
-  ['IT & Infrastructure', 'Networks · Deployment · Support'],
-  ['Technical Strategy', 'Architecture · Integration · Delivery'],
+  ['Product Development', 'SaaS · Business Platforms · Digital Products'],
+  ['Systems & Infrastructure', 'Networks · Deployment · Support'],
+  ['IT Solutions', 'Technical Support · Implementation'],
+  ['Technical Architecture', 'APIs · Databases · Integrations'],
+  ['Business Technology', 'Workflows · Digital Systems'],
 ] as const;
 
-const technologies = ['NEXT.JS', 'REACT', 'NODE.JS', 'TYPESCRIPT', 'MONGODB', 'POSTGRESQL', 'ANDROID', 'DOCKER'];
+const technologies = ['Next.js', 'React', 'TypeScript', 'Node.js', 'Python', 'Go', 'Kotlin', 'Android', 'PostgreSQL', 'MongoDB', 'Docker', 'Linux', 'GitHub', 'Redis'];
+
+const engineeringSteps = [
+  ['01', 'Understand', 'Start with the problem and requirements.'],
+  ['02', 'Architect', 'Design the system and technical foundations.'],
+  ['03', 'Build', 'Engineer the product for real workflows.'],
+  ['04', 'Ship', 'Deploy, improve and maintain.'],
+];
+
+const currentFocus = ['Software products', 'SaaS platforms', 'IT & infrastructure', 'Digital business systems'];
 
 function ExternalLink({ href, children, className = '', ...props }: { href: string; children: ReactNode; className?: string; 'aria-label'?: string }) {
   return <a className={className} href={href} target="_blank" rel="noopener noreferrer" {...props}>{children}</a>;
@@ -126,7 +169,7 @@ function Brand({ onClick }: { onClick?: () => void }) {
   );
 }
 
-function ProjectRow({ project, reverse }: { project: Project; reverse: boolean }) {
+function FeaturedProject({ project, reverse }: { project: Project; reverse: boolean }) {
   return (
     <article className={`project-row ${project.type} ${reverse ? 'is-reversed' : ''}`} data-reveal>
       <div className="project-art">
@@ -146,6 +189,24 @@ function ProjectRow({ project, reverse }: { project: Project; reverse: boolean }
   );
 }
 
+function OtherProjectCard({ project }: { project: Project }) {
+  return (
+    <article className={`other-project-card ${project.type}`} data-reveal>
+      <ExternalLink href={project.link} className="other-project-image" aria-label={`Visit ${project.name} (opens in a new tab)`}>
+        <Image src={project.logo} alt={project.logoAlt} width={360} height={240} sizes="(max-width: 560px) 86vw, (max-width: 900px) 42vw, 28vw" />
+        <span className="other-project-index">{project.number}</span>
+        <span className="other-project-arrow" aria-hidden="true"><Icon name="arrow" size={15} /></span>
+      </ExternalLink>
+      <div className="other-project-copy">
+        <span>{project.category}</span>
+        <h3>{project.name}</h3>
+        <p>{project.description}</p>
+        <div className="other-project-meta"><span>{project.tags.join(' · ')}</span><ExternalLink href={project.link}>View project <Icon name="external" size={12} /></ExternalLink></div>
+      </div>
+    </article>
+  );
+}
+
 export default function Home() {
   const [isLoading, setIsLoading] = useState(true);
   const [dark, setDark] = useState(false);
@@ -157,7 +218,8 @@ export default function Home() {
 
   useEffect(() => {
     const startedAt = performance.now();
-    const minimumDuration = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 160 : 420;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const minimumDuration = reducedMotion ? 180 : 1350;
     let completionTimer: number | undefined;
     const complete = () => {
       completionTimer = window.setTimeout(() => setIsLoading(false), Math.max(0, minimumDuration - (performance.now() - startedAt)));
@@ -165,7 +227,7 @@ export default function Home() {
 
     if (document.readyState === 'complete') complete();
     else window.addEventListener('load', complete, { once: true });
-    const fallbackTimer = window.setTimeout(() => setIsLoading(false), 1200);
+    const fallbackTimer = window.setTimeout(() => setIsLoading(false), reducedMotion ? 900 : 2400);
 
     return () => {
       window.removeEventListener('load', complete);
@@ -204,51 +266,34 @@ export default function Home() {
         const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
         const progress = maxScroll > 0 ? Math.min(100, window.scrollY / maxScroll * 100) : 0;
         if (progressRef.current) progressRef.current.style.transform = `scaleX(${progress / 100})`;
-
         const scrolled = window.scrollY > 18;
-        if (scrolled !== previousScrolled) {
-          previousScrolled = scrolled;
-          setHasScrolled(scrolled);
-        }
-
+        if (scrolled !== previousScrolled) { previousScrolled = scrolled; setHasScrolled(scrolled); }
         const current = sections.reduce((selected, id) => {
           const element = document.getElementById(id);
           return element && element.getBoundingClientRect().top <= window.innerHeight * .32 ? id : selected;
         }, 'top');
-        if (current !== previousSection) {
-          previousSection = current;
-          setActiveSection(current);
-        }
+        if (current !== previousSection) { previousSection = current; setActiveSection(current); }
       });
     };
 
     update();
     window.addEventListener('scroll', update, { passive: true });
     window.addEventListener('resize', update);
-    return () => {
-      cancelAnimationFrame(frame);
-      window.removeEventListener('scroll', update);
-      window.removeEventListener('resize', update);
-    };
+    return () => { cancelAnimationFrame(frame); window.removeEventListener('scroll', update); window.removeEventListener('resize', update); };
   }, []);
 
   useEffect(() => {
     const items = document.querySelectorAll<HTMLElement>('[data-reveal]');
     const observer = new IntersectionObserver((entries) => entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('is-visible');
-        observer.unobserve(entry.target);
-      }
-    }), { threshold: .12, rootMargin: '0px 0px -7% 0px' });
+      if (entry.isIntersecting) { entry.target.classList.add('is-visible'); observer.unobserve(entry.target); }
+    }), { threshold: .1, rootMargin: '0px 0px -6% 0px' });
     items.forEach((item) => observer.observe(item));
     return () => observer.disconnect();
   }, []);
 
   useEffect(() => {
     if (!menuOpen) return;
-    const closeOnEscape = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setMenuOpen(false);
-    };
+    const closeOnEscape = (event: KeyboardEvent) => { if (event.key === 'Escape') setMenuOpen(false); };
     window.addEventListener('keydown', closeOnEscape);
     return () => window.removeEventListener('keydown', closeOnEscape);
   }, [menuOpen]);
@@ -258,10 +303,14 @@ export default function Home() {
   return (
     <>
       <div className={isLoading ? 'preloader is-active' : 'preloader is-dismissed'} role="status" aria-live="polite" aria-hidden={!isLoading}>
-        <div className="preloader-logo-frame"><div className="preloader-logo" aria-hidden="true" /></div>
-        <span className="preloader-kicker">VICKINS TECHNOLOGIES</span>
-        <p className="preloader-title">Kelvin Thuo</p>
-        <div className="preloader-loader" aria-hidden="true"><span /></div>
+        <div className="preloader-field" aria-hidden="true"><span className="preloader-grid" /><span className="preloader-particles" /><span className="preloader-ring preloader-ring-one" /><span className="preloader-ring preloader-ring-two" /><span className="preloader-ring preloader-ring-three" /><span className="preloader-crosshair" /></div>
+        <div className="preloader-center">
+          <div className="preloader-logo-frame"><Image src="/images/vickins-logo.png" alt="KT logo" width={92} height={92} priority className="preloader-logo-image" /></div>
+          <span className="preloader-kicker">KELVIN THUO</span>
+          <p className="preloader-title">Founder · Software Engineer · IT Specialist</p>
+          <div className="preloader-loader" aria-hidden="true"><span /></div>
+          <span className="preloader-status">INITIALIZING PORTFOLIO <i /> NAIROBI, KE</span>
+        </div>
       </div>
 
       <a className="skip-link" href="#main-content">Skip to main content</a>
@@ -289,54 +338,90 @@ export default function Home() {
               <span className="eyebrow"><span className="eyebrow-line" /> FOUNDER · ENGINEER · BUILDER</span>
               <h1 id="hero-title">Kelvin<br />Thuo<span>.</span></h1>
               <p className="hero-role">Founder · Software Engineer · IT Specialist</p>
-              <p className="hero-statement">I build software, systems and digital products.</p>
-              <div className="hero-actions"><a className="button button-primary" href="#work">View work <Icon name="arrow" size={16} /></a><a className="button button-quiet" href="#contact">Contact me <Icon name="arrow" size={16} /></a></div>
+              <p className="hero-statement">I build software, systems and digital products that solve real business problems.</p>
+              <p className="hero-support">Founder of Vickins Technologies, building practical software products, business systems and technology solutions across web, mobile and IT infrastructure.</p>
+              <div className="hero-actions"><a className="button button-primary" href="#work">View my work <Icon name="arrow" size={16} /></a><a className="button button-quiet" href="#contact">Let&apos;s connect <Icon name="arrow" size={16} /></a></div>
             </div>
             <figure className="hero-visual">
-              <div className="portrait-backdrop" aria-hidden="true" />
+              <div className="portrait-backdrop" aria-hidden="true" /><div className="portrait-technical" aria-hidden="true"><span>KT / 01</span><span>PRODUCT ENGINEERING</span></div>
               <div className="portrait-frame"><Image src="/images/kelvin-portrait-transparent.png" alt="Kelvin Thuo, Founder of Vickins Technologies, software engineer and IT specialist" fill priority sizes="(max-width: 760px) 88vw, 44vw" /></div>
-              <figcaption className="portrait-note"><span>FOUNDER</span><i>·</i><span>FULL-STACK</span><i>·</i><span>PRODUCT BUILDER</span></figcaption>
+              <figcaption className="portrait-note"><span>FOUNDER</span><i>·</i><span>FULL-STACK ENGINEER</span><i>·</i><span>PRODUCT BUILDER</span></figcaption>
             </figure>
           </div>
           <div className="hero-base container"><span>NAIROBI, KENYA</span><span>INDEPENDENT THINKING. PRACTICAL ENGINEERING.</span></div>
         </section>
 
-        <div className="intro-strip" aria-label="Professional focus"><div className="container intro-strip-inner"><span>VICKINS TECHNOLOGIES</span><i>·</i><span>SOFTWARE</span><i>·</i><span>BUSINESS SYSTEMS</span><i>·</i><span>IT SYSTEMS</span></div></div>
+        <section className="snapshot-section" aria-label="Professional snapshot"><div className="container snapshot-grid" data-reveal>
+          <div><span>FOUNDER &amp; CEO</span><strong>Vickins Technologies</strong></div>
+          <div><span>TECHNICAL FOCUS</span><strong>Software + IT</strong></div>
+          <div><span>WHAT I BUILD</span><strong>Products + Systems</strong></div>
+          <div><span>BASED IN</span><strong>Nairobi, Kenya</strong></div>
+        </div></section>
 
         <section className="section about-section" id="about" aria-labelledby="about-title">
           <div className="container about-layout" data-reveal>
-            <div className="section-label">01 / ABOUT</div>
-            <div className="about-copy"><h2 id="about-title">Founder by perspective.<br /><span>Engineer by practice.</span></h2><p>I build practical technology across software, business systems and IT infrastructure.</p>
-              <details className="about-details"><summary>More about me <Icon name="arrow" size={14} /></summary><p>At Vickins Technologies, I lead product development and technical direction, working from requirements and architecture through development and deployment.</p></details>
+            <div className="section-label">01 / ABOUT ME</div>
+            <div className="about-copy"><h2 id="about-title">Founder by perspective.<br /><span>Engineer by practice.</span></h2>
+              <p>I lead Vickins Technologies, building software products, business systems and digital platforms.</p>
+              <p>From requirements and architecture to development, integrations, deployment and IT infrastructure, I turn business needs into practical technology systems.</p>
+              <div className="about-positioning"><span>PRODUCT DEVELOPMENT</span><i>·</i><span>SOFTWARE ENGINEERING</span><i>·</i><span>IT INFRASTRUCTURE</span></div>
             </div>
           </div>
         </section>
 
         <section className="section work-section" id="work" aria-labelledby="work-title">
           <div className="container">
-            <div className="section-heading" data-reveal><div className="section-label">02 / SELECTED WORK</div><div><h2 id="work-title">Products · Systems<br />· Digital solutions</h2><p>Built with Vickins Technologies.</p></div></div>
-            <div className="project-list">{projects.map((project, index) => <ProjectRow key={project.name} project={project} reverse={index % 2 === 1} />)}</div>
-            <div className="other-work" data-reveal><span>MORE WORK</span><div>{otherProjects.map(([name, link], index) => <span key={name}><ExternalLink href={link}>{name}</ExternalLink>{index < otherProjects.length - 1 && <i>·</i>}</span>)}</div></div>
+            <div className="section-heading" data-reveal><div className="section-label">02 / SELECTED WORK</div><div><h2 id="work-title">Real products.<br />Real systems.</h2><p>Real engineering across products and business platforms.</p></div></div>
+            <div className="project-list">{featuredProjects.map((project, index) => <FeaturedProject key={project.name} project={project} reverse={index % 2 === 1} />)}</div>
+          </div>
+        </section>
+
+        <section className="section other-work-section" id="other-work" aria-labelledby="other-work-title">
+          <div className="container">
+            <div className="section-heading" data-reveal><div className="section-label">03 / OTHER PROJECTS</div><div><h2 id="other-work-title">More work</h2><p>Web platforms, business tools and digital experiences.</p></div></div>
+            <div className="other-projects-grid">{otherProjects.map((project) => <OtherProjectCard key={project.name} project={project} />)}</div>
           </div>
         </section>
 
         <section className="section expertise-section" id="expertise" aria-labelledby="expertise-title">
           <div className="container expertise-layout">
-            <div className="section-heading" data-reveal><div className="section-label">03 / EXPERTISE</div><div><h2 id="expertise-title">What I work across</h2><p>Product thinking. Practical engineering.</p></div></div>
+            <div className="section-heading" data-reveal><div className="section-label">04 / EXPERTISE</div><div><h2 id="expertise-title">What I work across</h2><p>Product thinking. Practical engineering.</p></div></div>
             <div className="expertise-list" data-reveal>{expertise.map(([title, areas], index) => <div className="expertise-row" key={title}><span className="expertise-number">0{index + 1}</span><h3>{title}</h3><p>{areas}</p><Icon name="arrow" size={15} /></div>)}</div>
-            <div className="tech-marquee" aria-label={`Technology stack: ${technologies.join(', ')}`}><div className="tech-track">{[...technologies, ...technologies].map((technology, index) => <span key={`${technology}-${index}`} aria-hidden={index >= technologies.length}>{technology}<i>·</i></span>)}</div></div>
           </div>
+        </section>
+
+        <section className="section build-section" id="engineering" aria-labelledby="engineering-title">
+          <div className="container">
+            <div className="section-heading" data-reveal><div className="section-label">05 / ENGINEERING APPROACH</div><div><h2 id="engineering-title">How I build</h2><p>Clear steps from problem to product.</p></div></div>
+            <div className="engineering-steps" data-reveal>{engineeringSteps.map(([number, title, description]) => <article className="engineering-step" key={number}><span>{number}</span><div><h3>{title}</h3><p>{description}</p></div></article>)}</div>
+          </div>
+        </section>
+
+        <section className="section technology-section" id="technology" aria-labelledby="technology-title">
+          <div className="container technology-layout" data-reveal><div className="section-label">06 / TECHNOLOGY</div><div><h2 id="technology-title">Tools for the work.</h2><p>Chosen for the product, its users and the team behind it.</p><ul className="technology-list" aria-label="Technology stack">{technologies.map((technology) => <li key={technology}>{technology}</li>)}</ul></div></div>
+        </section>
+
+        <section className="section experience-section" id="experience" aria-labelledby="experience-title">
+          <div className="container experience-layout" data-reveal><div className="section-label">07 / EXPERIENCE</div><div className="experience-entry"><div className="experience-date">2021 — PRESENT</div><div><h2 id="experience-title">Founder &amp; CEO</h2><span className="experience-company">Vickins Technologies</span><p>Leading software development, IT solutions, product engineering and technology delivery across business-focused digital products.</p></div><span className="experience-index">01</span></div></div>
+        </section>
+
+        <section className="section focus-section" id="focus" aria-labelledby="focus-title">
+          <div className="container focus-layout" data-reveal><div className="section-label">08 / CURRENT FOCUS</div><div><h2 id="focus-title">Building useful technology.</h2><ul className="focus-list">{currentFocus.map((item, index) => <li key={item}><span>0{index + 1}</span>{item}<Icon name="arrow" size={14} /></li>)}</ul></div></div>
+        </section>
+
+        <section className="github-section" aria-labelledby="github-title">
+          <div className="container github-card" data-reveal><span className="github-icon"><Icon name="github" size={22} /></span><div><span className="eyebrow">OPEN WORK / GITHUB</span><h2 id="github-title">Engineering in the open</h2><p>Explore selected code, projects and engineering work.</p></div><ExternalLink href="https://github.com/Vickins-Technologies1" className="button button-outline">Visit GitHub <Icon name="external" size={14} /></ExternalLink></div>
         </section>
 
         <section className="section contact-section" id="contact" aria-labelledby="contact-title">
           <div className="container contact-layout" data-reveal>
-            <div><div className="section-label">04 / CONTACT</div><span className="eyebrow contact-eyebrow">HAVE A PRODUCT, SYSTEM OR CHALLENGE?</span><h2 id="contact-title">Let&apos;s build<br /><em>something.</em></h2><p>Good work starts with a conversation.</p><a className="button button-primary" href="mailto:vickins@vickinstechnologies.com">Start a conversation <Icon name="arrow" size={16} /></a></div>
+            <div><div className="section-label">09 / CONTACT</div><span className="eyebrow contact-eyebrow">HAVE A PRODUCT OR TECHNICAL CHALLENGE?</span><h2 id="contact-title">Let&apos;s build<br /><em>something useful.</em></h2><p>Have a product idea, business system or technical challenge? Let&apos;s talk.</p><a className="button button-primary" href="mailto:vickins@vickinstechnologies.com">Start a conversation <Icon name="arrow" size={16} /></a></div>
             <div className="contact-details"><a href="mailto:vickins@vickinstechnologies.com"><Icon name="mail" size={16} /><span>vickins@vickinstechnologies.com</span></a><a href="tel:0768476469"><Icon name="phone" size={16} /><span>0768476469</span></a><ExternalLink href="https://github.com/Vickins-Technologies1"><Icon name="github" size={16} /><span>GitHub</span><Icon name="external" size={13} /></ExternalLink><ExternalLink href="https://www.vickinstechnologies.com"><span className="company-contact-mark">V</span><span>Vickins Technologies</span><Icon name="external" size={13} /></ExternalLink></div>
           </div>
         </section>
       </main>
 
-      <footer className="site-footer"><div className="container footer-inner"><Brand /><span>© {new Date().getFullYear()} Kelvin Thuo</span><a href="#top">Back to top <Icon name="arrow" size={13} /></a></div></footer>
+      <footer className="site-footer"><div className="container footer-inner"><Brand /><span>Founder · Software Engineer · IT Specialist</span><div><ExternalLink href="https://github.com/Vickins-Technologies1">GitHub</ExternalLink><ExternalLink href="https://www.vickinstechnologies.com">Vickins Technologies</ExternalLink><a href="#contact">Contact</a></div><small>© {new Date().getFullYear()} Kelvin Thuo</small></div></footer>
     </>
   );
 }
