@@ -3,6 +3,11 @@
 import Image from 'next/image';
 import { useEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
+import { flushSync } from 'react-dom';
+
+type DocumentWithViewTransition = Document & {
+  startViewTransition?: (update: () => void) => { finished: Promise<void> };
+};
 
 type IconName = 'arrow' | 'moon' | 'sun' | 'menu' | 'close' | 'external' | 'github' | 'mail' | 'phone';
 
@@ -86,53 +91,41 @@ const featuredProjects: Project[] = [
   },
   {
     number: '04',
-    name: 'Vickins Technologies',
-    category: 'TECHNOLOGY & IT SOLUTIONS',
-    description: 'The company behind business software products, digital platforms and practical technology solutions.',
-    link: 'https://www.vickinstechnologies.com/',
-    logo: '/images/vickins-logo.png',
-    logoAlt: 'Vickins Technologies logo',
-    type: 'vickins',
-    tags: ['SOFTWARE', 'IT', 'DIGITAL SOLUTIONS'],
+    name: 'ChamaPulse',
+    category: 'CHAMA & GROUP MANAGEMENT PLATFORM',
+    description: 'A savings and investment workspace for group contributions, payout rotations, shared records and meetings.',
+    link: 'https://chamapulse.vickinstechnologies.com/',
+    logo: '/images/projects/chamapulse.png',
+    logoAlt: 'ChamaPulse group management logo',
+    type: 'chamapulse',
+    tags: ['SAAS', 'GROUP MANAGEMENT', 'PAYOUT ROTATION', 'FINANCIAL RECORDS'],
   },
 ];
 
 const otherProjects: Project[] = [
   {
-    number: '05', name: 'ChamaPulse', category: 'COMMUNITY PLATFORM',
-    description: 'A community platform in the Vickins Technologies product portfolio.',
-    link: 'https://chamapulse.vickinstechnologies.com/', logo: '/images/projects/chamapulse.png',
-    logoAlt: 'ChamaPulse community icon', type: 'chamapulse', tags: ['COMMUNITY', 'DIGITAL PLATFORM'],
-  },
-  {
-    number: '06', name: 'Sorana Property Managers', category: 'PROPERTY MANAGEMENT · FULL-STACK',
+    number: '05', name: 'Sorana Property Managers', category: 'PROPERTY MANAGEMENT · FULL-STACK',
     description: 'Property management for tenants, M-Pesa payments, invoicing, SMS, listings and administration.',
     link: 'https://www.soranapropertymanagers.com/', logo: '/images/projects/sorana.png',
     logoAlt: 'Sorana Property Managers logo', type: 'sorana', tags: ['PROPERTY', 'PAYMENTS'],
   },
   {
-    number: '07', name: 'Baggit', category: 'E-COMMERCE',
+    number: '06', name: 'Baggit', category: 'E-COMMERCE',
     description: 'An online shopping experience for fashion and tech essentials.',
     link: 'https://baggit-psi.vercel.app/', logo: '/images/projects/baggit.png',
     logoAlt: 'Baggit logo', type: 'baggit', tags: ['E-COMMERCE', 'WEB'],
   },
   {
-    number: '08', name: 'Wanjahi Group', category: 'CORPORATE WEBSITE',
+    number: '07', name: 'Wanjahi Group', category: 'CORPORATE WEBSITE',
     description: 'A company site for motors, property services, business solutions and company information.',
     link: 'https://wanjahi-group-six.vercel.app/', logo: '/images/projects/wanjahi.png',
     logoAlt: 'Wanjahi Group logo', type: 'wanjahi', tags: ['CORPORATE', 'WEB'],
   },
   {
-    number: '09', name: 'Macdee Entertainment', category: 'ENTERPRISE WEB APP',
+    number: '08', name: 'Macdee Entertainment', category: 'ENTERPRISE WEB APP',
     description: 'An entertainment platform with backend services, user management and custom interface components.',
     link: 'https://macdeeentertainment.vercel.app/', logo: '/images/projects/macdee.png',
     logoAlt: 'Macdee Entertainment logo', type: 'macdee', tags: ['WEB APP', 'BACKEND'],
-  },
-  {
-    number: '10', name: 'Vickins Technologies Portfolio', category: 'WEB · BRAND IDENTITY',
-    description: 'A digital portfolio bringing Vickins Technologies platforms, services and brand system together.',
-    link: 'https://www.vickinstechnologies.com/', logo: '/images/projects/vickins-portfolio.png',
-    logoAlt: 'Vickins Technologies portfolio logo', type: 'portfolio', tags: ['WEB', 'BRAND'],
   },
 ];
 
@@ -215,6 +208,7 @@ export default function Home() {
   const [activeSection, setActiveSection] = useState('top');
   const [hasScrolled, setHasScrolled] = useState(false);
   const progressRef = useRef<HTMLSpanElement>(null);
+  const themeToggleRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     const startedAt = performance.now();
@@ -300,6 +294,46 @@ export default function Home() {
 
   const closeMenu = () => setMenuOpen(false);
 
+  const toggleTheme = () => {
+    const nextDark = !dark;
+    const nextTheme = nextDark ? 'dark' : 'light';
+    const root = document.documentElement;
+    const toggleBounds = themeToggleRef.current?.getBoundingClientRect();
+
+    if (toggleBounds) {
+      root.style.setProperty('--theme-origin-x', `${toggleBounds.left + toggleBounds.width / 2}px`);
+      root.style.setProperty('--theme-origin-y', `${toggleBounds.top + toggleBounds.height / 2}px`);
+    }
+
+    const applyTheme = () => {
+      root.dataset.theme = nextTheme;
+      window.localStorage.setItem('kelvin-theme', nextTheme);
+      setDark(nextDark);
+    };
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const startViewTransition = (document as DocumentWithViewTransition).startViewTransition;
+    if (reducedMotion || !startViewTransition) {
+      applyTheme();
+      root.style.removeProperty('--theme-origin-x');
+      root.style.removeProperty('--theme-origin-y');
+      return;
+    }
+
+    try {
+      const transition = startViewTransition.call(document, () => flushSync(applyTheme));
+      const clearOrigin = () => {
+        root.style.removeProperty('--theme-origin-x');
+        root.style.removeProperty('--theme-origin-y');
+      };
+      void transition.finished.then(clearOrigin, clearOrigin);
+    } catch {
+      applyTheme();
+      root.style.removeProperty('--theme-origin-x');
+      root.style.removeProperty('--theme-origin-y');
+    }
+  };
+
   return (
     <>
       <div className={isLoading ? 'preloader is-active' : 'preloader is-dismissed'} role="status" aria-live="polite" aria-hidden={!isLoading}>
@@ -323,7 +357,7 @@ export default function Home() {
             {navItems.map(([id, label]) => <a key={id} href={`#${id}`} onClick={closeMenu} className={activeSection === id ? 'active' : ''} aria-current={activeSection === id ? 'location' : undefined}>{label}</a>)}
           </nav>
           <div className="nav-actions">
-            <button type="button" className="theme-toggle" aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'} onClick={() => setDark(!dark)}><Icon name={dark ? 'sun' : 'moon'} size={16} /><span>{dark ? 'Light' : 'Dark'}</span></button>
+            <button ref={themeToggleRef} type="button" className="theme-toggle" aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'} onClick={toggleTheme}><Icon name={dark ? 'sun' : 'moon'} size={16} /><span>{dark ? 'Light' : 'Dark'}</span></button>
             <button type="button" className="menu-toggle" aria-label={menuOpen ? 'Close menu' : 'Open menu'} aria-expanded={menuOpen} aria-controls="primary-navigation" onClick={() => setMenuOpen(!menuOpen)}><Icon name={menuOpen ? 'close' : 'menu'} size={19} /></button>
           </div>
         </div>
@@ -372,7 +406,7 @@ export default function Home() {
         <section className="section work-section" id="work" aria-labelledby="work-title">
           <div className="container">
             <div className="section-heading" data-reveal><div className="section-label">02 / SELECTED WORK</div><div><h2 id="work-title">Real products.<br />Real systems.</h2><p>Real engineering across products and business platforms.</p></div></div>
-            <div className="project-list">{featuredProjects.map((project, index) => <FeaturedProject key={project.name} project={project} reverse={index % 2 === 1} />)}</div>
+            <div className="project-list">{featuredProjects.map((project, index) => <FeaturedProject key={project.name} project={project} reverse={index % 2 === 0} />)}</div>
           </div>
         </section>
 
