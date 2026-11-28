@@ -7,7 +7,7 @@ const githubUrl = 'https://github.com/Vickins-Technologies1';
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: 'Kelvin Thuo | Software Engineer & IT Specialist | Vickins Technologies',
+  title: 'Kelvin Thuo | Founder, Software Engineer & IT Specialist',
   description:
     'I’m Kelvin Thuo, Founder of Vickins Technologies. I build web applications, business systems and technology solutions, and work across IT support and networking in Kenya.',
   applicationName: 'Kelvin Thuo Portfolio',
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   publisher: 'Vickins Technologies',
   category: 'technology',
   openGraph: {
-    title: 'Kelvin Thuo | Software Engineer & IT Specialist | Vickins Technologies',
+    title: 'Kelvin Thuo | Founder, Software Engineer & IT Specialist',
     description:
       'I build software, business systems and technology solutions, and lead engineering through Vickins Technologies in Kenya.',
     type: 'website',
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Kelvin Thuo | Software Engineer & IT Specialist',
+    title: 'Kelvin Thuo | Founder, Software Engineer & IT Specialist',
     description:
       'I build software, business systems and technology solutions through Vickins Technologies.',
     images: ['/images/kelvin-portrait.png'],
@@ -86,9 +86,14 @@ const structuredData = [
   },
 ];
 
+const themeBootstrap = `try { var t = localStorage.getItem('kelvin-theme'); document.documentElement.dataset.theme = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); } catch (_) { document.documentElement.dataset.theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; }`;
+
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeBootstrap }} />
+      </head>
       <body>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
         {children}
