@@ -166,7 +166,6 @@ function FeaturedProject({ project, reverse }: { project: Project; reverse: bool
   return (
     <article className={`project-row ${project.type} ${reverse ? 'is-reversed' : ''}`} data-reveal>
       <div className="project-art">
-        <span className="project-art-grid" aria-hidden="true" />
         <span className="project-art-index">{project.number} / 04</span>
         <div className="project-art-logo"><Image src={project.logo} alt={project.logoAlt} width={600} height={400} sizes="(max-width: 760px) 90vw, 46vw" /></div>
         <span className="project-art-foot">KELVIN THUO / SELECTED WORK</span>
@@ -307,6 +306,7 @@ export default function Home() {
 
     const applyTheme = () => {
       root.dataset.theme = nextTheme;
+      root.style.backgroundColor = nextDark ? '#000000' : '#FFFFFF';
       window.localStorage.setItem('kelvin-theme', nextTheme);
       setDark(nextDark);
     };
@@ -337,7 +337,6 @@ export default function Home() {
   return (
     <>
       <div className={isLoading ? 'preloader is-active' : 'preloader is-dismissed'} role="status" aria-live="polite" aria-hidden={!isLoading}>
-        <div className="preloader-field" aria-hidden="true"><span className="preloader-grid" /><span className="preloader-particles" /><span className="preloader-ring preloader-ring-one" /><span className="preloader-ring preloader-ring-two" /><span className="preloader-ring preloader-ring-three" /><span className="preloader-crosshair" /></div>
         <div className="preloader-center">
           <div className="preloader-logo-frame"><Image src="/images/vickins-logo.png" alt="KT logo" width={92} height={92} priority className="preloader-logo-image" /></div>
           <span className="preloader-kicker">KELVIN THUO</span>

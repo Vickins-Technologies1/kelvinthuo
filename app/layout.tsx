@@ -101,7 +101,7 @@ const structuredData = [
   },
 ];
 
-const themeBootstrap = `try { var t = localStorage.getItem('kelvin-theme'); document.documentElement.dataset.theme = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); } catch (_) { document.documentElement.dataset.theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; }`;
+const themeBootstrap = `try { var t = localStorage.getItem('kelvin-theme'); document.documentElement.dataset.theme = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); } catch (_) { document.documentElement.dataset.theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; } document.documentElement.style.backgroundColor = document.documentElement.dataset.theme === 'dark' ? '#000000' : '#FFFFFF';`;
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
